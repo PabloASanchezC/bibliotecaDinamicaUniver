@@ -1,23 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const contenedor = document.getElementById('swiper-contenedor-libros');
-    
-    // Detectar automáticamente en qué página estamos parados
+    // 1. Definir las variables clave ANTES de hacer el fetch (¡Esto era lo que faltaba!)
     const categoriaActual = document.body.getAttribute('data-categoria');
+    const contenedor = document.getElementById('swiper-contenedor-libros');
 
-    if (!categoriaActual) {
-        console.error("Falta el atributo data-categoria en el body de este HTML.");
-        return;
-    }
+    // Si por alguna razón no estamos en una página válida, detenemos el script
+    if (!categoriaActual || !contenedor) return;
 
-    // Hacer fetch al JSON
-    fetch('../libros.json')
+    // 2. Hacer fetch a la API de PocketBase
+    fetch('http://127.0.0.1:8090/api/collections/libros/records')
         .then(response => {
-            if (!response.ok) throw new Error("No se pudo cargar el archivo central de la biblioteca");
+            if (!response.ok) throw new Error("No se pudo conectar a la base de datos");
             return response.json();
         })
-        .then(todoElCatalogo => {
+        .then(data => {
+            // PocketBase guarda los registros dentro de "items"
+            const todoElCatalogo = data.items; 
             
-            // Filtramos el JSON gigante dejando solo la clasificación de esta página
+            // 3. Filtramos dejando solo la clasificación de esta página
             const librosFiltrados = todoElCatalogo.filter(libro => libro.categoria === categoriaActual);
 
             if (librosFiltrados.length === 0) {
@@ -27,8 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             let htmlSlides = "";
 
-            // Construimos el carrusel solo con los libros filtrados
+            // 4. Construimos el carrusel con las rutas dinámicas
             librosFiltrados.forEach(libro => {
+                const urlImagen = `http://127.0.0.1:8090/api/files/libros/${libro.id}/${libro.imagen}`;
+                const urlPdf = `http://127.0.0.1:8090/api/files/libros/${libro.id}/${libro.libro}`;
+
                 htmlSlides += `
                     <div class="swiper-slide">
                         <div class="icons"> 
@@ -41,17 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p>Autor: ${libro.autor}</p>
                             </div>
                             <div class="product-img">
-                                <img src="${libro.imagen}" alt="${libro.titulo}">
+                                <img src="${urlImagen}" alt="${libro.titulo}">
                             </div>
                         </div>
-                        <a href="${libro.url_libro}" class="btn-swiper" target="_blank">Ver</a>
+                        <a href="${urlPdf}" class="btn-swiper" target="_blank">Ver</a>
                     </div>
                 `;
             });
 
+            // 5. Inyectamos las tarjetas y encendemos Swiper
             contenedor.innerHTML = htmlSlides;
-
-            // Encendemos el Swiper 3D
             inicializarCarrusel();
         })
         .catch(error => console.error('Error en el catálogo dinámico:', error));
@@ -63,7 +64,7 @@ function inicializarCarrusel() {
         grabCursor: true,
         centeredSlides: true,
         slidesPerView: "auto",
-        loop: true,
+        loop: false, // Apagado temporalmente porque tienes pocos libros
         coverflowEffect: {
             depth: 500,
             modifier: 1,

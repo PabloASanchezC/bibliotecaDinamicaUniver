@@ -88,6 +88,52 @@
 
     </main>
 
+    <section class="admin-container container">
+    <h2>Panel de Administración</h2>
+    <p>Agrega nuevos títulos al catálogo de la biblioteca</p>
+
+    <form id="formNuevoLibro" class="admin-form">
+        <div class="form-group">
+            <label for="categoria">Categoría Principal:</label>
+            <select id="categoria" required>
+                <option value="" disabled selected>Selecciona una materia...</option>
+                <option value="Arte">Arte</option>
+                <option value="Humanidades">Humanidades</option>
+                <option value="Ingeniería">Ingeniería</option>
+                <option value="Salud">Salud</option>
+                <option value="Ciencias Naturales">Ciencias Naturales</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="subcategoria">Subcategoría (Ej: Ingeniería Civil):</label>
+            <input type="text" id="subcategoria" placeholder="Ej: Medicina Interna, Fotografía" required>
+        </div>
+
+        <div class="form-group">
+            <label for="titulo">Título del Libro:</label>
+            <input type="text" id="titulo" placeholder="Ej: Anatomía Humana I" required>
+        </div>
+
+        <div class="form-group">
+            <label for="autor">Autor(es):</label>
+            <input type="text" id="autor" placeholder="Ej: Oscar Plaza Diez" required>
+        </div>
+
+        <div class="form-group">
+            <label for="imagen">Archivo de Portada (Imagen):</label>
+            <input type="file" id="imagen" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label for="libro">Archivo del Libro (PDF):</label>
+            <input type="file" id="libro" accept=".pdf" required>
+        </div>
+
+        <button type="submit" class="btn-2">Guardar Libro</button>
+    </form>
+    </section>
+
     <section class="icons container">
 
         <div class="icon-1">
@@ -130,6 +176,6 @@
         </div>
 
     </section>
-   
+   <script src="assets/js/admin.js"></script>
 </body>
 </html>

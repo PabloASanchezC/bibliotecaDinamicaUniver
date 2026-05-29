@@ -422,3 +422,86 @@ h2 {
         grid-template-columns: 1fr; 
     }
 }
+
+/* ==========================================================================
+   PANEL ADMINISTRATIVO (FORMULARIO POCKETBASE)
+   ========================================================================== */
+.admin-container {
+    padding: 60px 20px;
+    background-color: var(--blanco);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px var(--sombra);
+    margin-top: 40px;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.admin-container h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    text-transform: uppercase;
+    color: var(--secundario);
+    margin-bottom: 10px;
+}
+
+.admin-container p {
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.admin-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas para que no se vea tan largo */
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--secundario);
+}
+
+.form-group input, .form-group select {
+    padding: 12px;
+    border: 1px solid var(--fondoacent);
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background-color: #fcfcfc;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--primario);
+}
+
+/* Ocupar todo el ancho en el botón de guardar */
+.admin-form button {
+    grid-column: span 2;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+}
+
+/* ==========================================================================
+   RESPONSIVO PARA EL FORMULARIO
+   ========================================================================== */
+@media (max-width: 768px) {
+    .admin-form {
+        grid-template-columns: 1fr; /* Una sola columna en celulares */
+    }
+    
+    .admin-form button {
+        grid-column: span 1;
+    }
+}
