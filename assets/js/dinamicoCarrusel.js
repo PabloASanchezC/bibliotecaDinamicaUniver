@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!categoriaActual || !contenedor) return;
 
     // 2. Hacer fetch a la API de PocketBase
-    fetch('http://127.0.0.1:8090/api/collections/libros/records')
+    fetch('https://rack-edt-subscriptions-technology.trycloudflare.com/api/collections/libros/records')
         .then(response => {
             if (!response.ok) throw new Error("No se pudo conectar a la base de datos");
             return response.json();
@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 4. Construimos el carrusel con las rutas dinámicas
             librosFiltrados.forEach(libro => {
-                const urlImagen = `http://127.0.0.1:8090/api/files/libros/${libro.id}/${libro.imagen}`;
-                const urlPdf = `http://127.0.0.1:8090/api/files/libros/${libro.id}/${libro.libro}`;
+                const urlImagen = `https://rack-edt-subscriptions-technology.trycloudflare.com/api/files/libros/${libro.id}/${libro.imagen}`;
+                const urlPdf = `https://rack-edt-subscriptions-technology.trycloudflare.com/api/files/libros/${libro.id}/${libro.libro}`;
 
                 htmlSlides += `
                     <div class="swiper-slide">

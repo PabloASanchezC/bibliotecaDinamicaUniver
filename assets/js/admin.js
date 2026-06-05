@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log("Enviando datos a PocketBase...");
         
         // 5. Petición POST a la API de PocketBase
-        fetch('http://127.0.0.1:8090/api/collections/libros/records', { 
+        fetch('https://rack-edt-subscriptions-technology.trycloudflare.com/api/collections/libros/records', { 
             method: 'POST', 
             body: formData
         })
