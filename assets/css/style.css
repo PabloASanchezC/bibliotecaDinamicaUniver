@@ -240,98 +240,97 @@ h2 {
 }
 
 /* ==========================================================================
-   CARRUSEL SWIPER 3D (Subpáginas de Materias)
+   CATÁLOGO INSTITUCIONAL (GRID)
    ========================================================================== */
-.swiper {
-    width: 100%;
-    padding: 100px 0 50px 0; /* Ajustado el padding top para centrar mejor en móviles */
+.institucional-grid {
+    display: grid;
+    /* Crea columnas automáticas que no midan menos de 220px */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 50px 30px; /* Separación vertical y horizontal */
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.swiper-slide {
-    width: 300px;
-    height: 500px;
-    background-color: var(--blanco);
-    box-shadow: 0 0 20px var(--sombra-fuerte);
-    padding: 40px;
-    text-align: center;
-    border-radius: 8px; 
-}
-
-.icons {
+.book-card {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
+    flex-direction: column;
+    background: transparent;
+    transition: transform 0.3s ease;
 }
 
-.icons i {
-    font-size: 20px;
-    color: var(--primario);
-    cursor: pointer;
+.book-card:hover {
+    transform: translateY(-5px); /* Pequeño salto al pasar el mouse */
 }
 
-.icons img {
-    width: 120px;
+/* Textos de la parte superior */
+.book-info-top {
+    margin-bottom: 15px;
 }
 
-
-.swiper-slide .product-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start; /* Evita que el texto y la imagen se estiren */
-}
-
-.swiper-slide .product-txt {
-    flex-basis: 50%;
-    text-align: left;
-}
-
-.swiper-slide .product-txt span {
-    font-size: 20px; /* Reducido un poco para que no rompa el diseño si el nombre es largo */
-    color: var(--primario);
-    font-weight: bold;
-    display: block; /* Asegura que baje de línea */
-    margin-bottom: 10px;
-}
-
-.swiper-slide .product-txt h3 {
+.book-title {
+    font-family: 'Oswald', sans-serif;
     font-size: 18px;
-    color: var(--primario);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.swiper-slide .product-txt p {
-    font-size: 14px;
-    color: var(--secundario);
-}
-
-.swiper-slide .product-img {
-    flex-basis: 50%;
-    text-align: right;
-}
-
-.swiper-slide .product-img img {
-    width: 120px;
-    object-fit: contain;
-}
-
-.btn-swiper {
-    display: inline-block;
-    padding: 13px 55px;
-    border: 1px solid var(--primario);
-    background-color: transparent; /* Fondo transparente por defecto */
-    border-radius: 25px;
-    color: var(--primario);
-    text-decoration: none;
-    margin-top: 50px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    color: var(--secundario, #111);
+    margin: 0 0 5px 0;
+    line-height: 1.2;
 }
 
-.btn-swiper:hover {
-    background-color: var(--primario);
-    color: var(--blanco);
+.book-author {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 5px 0;
+}
+
+.book-badge {
+    font-size: 12px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Diseño de la portada del libro simulando volumen físico */
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3; /* Proporción estándar de un libro */
+    background-color: #f5f5f5;
+    border-radius: 4px 12px 12px 4px; /* Bordes derechos más redondeados */
+    box-shadow: 
+        inset 4px 0 10px rgba(0, 0, 0, 0.1), /* Sombra interna del lomo */
+        inset -1px 0 2px rgba(255, 255, 255, 0.3),
+        -5px 15px 25px rgba(0, 0, 0, 0.15); /* Sombra exterior en el suelo */
+    overflow: hidden;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* Efecto de línea del lomo (doblez de la pasta) */
+.book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px; /* Distancia del lomo */
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    z-index: 10;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Textos de la parte inferior */
+.book-info-bottom p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.4;
+    margin: 0;
 }
 
 /* ==========================================================================

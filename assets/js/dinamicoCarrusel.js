@@ -20,57 +20,40 @@ document.addEventListener('DOMContentLoaded', () => {
             const librosFiltrados = todoElCatalogo.filter(libro => libro.categoria === categoriaActual);
 
             if (librosFiltrados.length === 0) {
-                contenedor.innerHTML = `<div class="swiper-slide"><p>No hay libros disponibles en esta categoría.</p></div>`;
+                contenedor.innerHTML = `<p style="text-align:center; padding: 50px;">No hay documentos disponibles en esta categoría.</p>`;
                 return;
             }
-
-            let htmlSlides = "";
+            let htmlCards = `<div class="institucional-grid">`;
 
             // 4. Construimos el carrusel con las rutas dinámicas
             librosFiltrados.forEach(libro => {
                 const urlImagen = `https://rack-edt-subscriptions-technology.trycloudflare.com/api/files/libros/${libro.id}/${libro.imagen}`;
                 const urlPdf = `https://rack-edt-subscriptions-technology.trycloudflare.com/api/files/libros/${libro.id}/${libro.libro}`;
 
-                htmlSlides += `
-                    <div class="swiper-slide">
-                        <div class="icons"> 
-                            <a href="../index.html" style="color: inherit;"><i class="fa-solid fa-circle-arrow-left"></i></a>
+                htmlCards += `
+                    <div class="book-card">
+                        <div class="book-info-top">
+                            <h3 class="book-title">${libro.titulo}</h3>
+                            <p class="book-author">${libro.autor}</p>
+                            <span class="book-badge">${libro.subcategoria}</span>
                         </div>
-                        <div class="product-content">
-                            <div class="product-txt">
-                                <span>${libro.subcategoria}</span>
-                                <h3>${libro.titulo}</h3>
-                                <p>Autor: ${libro.autor}</p>
-                            </div>
-                            <div class="product-img">
+                        
+                        <a href="${urlPdf}" target="_blank" class="book-cover-link">
+                            <div class="book-cover">
                                 <img src="${urlImagen}" alt="${libro.titulo}">
                             </div>
+                        </a>
+                        
+                        <div class="book-info-bottom">
+                            <p>Haz clic en la portada para abrir el documento en PDF.</p>
                         </div>
-                        <a href="${urlPdf}" class="btn-swiper" target="_blank">Ver</a>
                     </div>
                 `;
             });
 
-            // 5. Inyectamos las tarjetas y encendemos Swiper
-            contenedor.innerHTML = htmlSlides;
-            inicializarCarrusel();
+            htmlCards += `</div>`;
+            contenedor.innerHTML = htmlCards;
+            
         })
         .catch(error => console.error('Error en el catálogo dinámico:', error));
 });
-
-function inicializarCarrusel() {
-    new Swiper(".mySwiper", {
-        effect: "coverflow",
-        grabCursor: true,
-        centeredSlides: true,
-        slidesPerView: "auto",
-        loop: false, // Apagado temporalmente porque tienes pocos libros
-        coverflowEffect: {
-            depth: 500,
-            modifier: 1,
-            slideShadows: true,
-            rotate: 0,
-            stretch: 0
-        }
-    });
-}
