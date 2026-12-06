@@ -1,25 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const API_URL = 'https://api.bibliouniver.online';
     const formNuevoLibro = document.getElementById('formNuevoLibro');
 
     if (!formNuevoLibro) return;
 
     formNuevoLibro.addEventListener('submit', (e) => {
-        e.preventDefault(); // Evita que la página se recargue
+        e.preventDefault();
 
-        // 1. Crear el objeto FormData para enviar archivos binarios
+        const btnSubmit = formNuevoLibro.querySelector('button[type="submit"]');
+        if (btnSubmit) {
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Guardando...';
+        }
+
         const formData = new FormData();
-
-        // 2. Agregar los campos de texto usando los IDs exactos
         formData.append('categoria', document.getElementById('categoria').value);
         formData.append('subcategoria', document.getElementById('subcategoria').value);
         formData.append('titulo', document.getElementById('titulo').value);
         formData.append('autor', document.getElementById('autor').value);
 
-        // 3. Capturar los archivos reales
         const archivoImagen = document.getElementById('imagen').files[0];
         const archivoLibro = document.getElementById('libro').files[0];
 
-        // 4. Agregar los archivos al FormData (si existen)
         if (archivoImagen) {
             formData.append('imagen', archivoImagen);
         }
@@ -27,20 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
             formData.append('libro', archivoLibro);
         }
 
-        console.log("Datos preparados para enviar:", formData);
-        
-        // ... (código donde creas el formData y haces los append) ...
-
-        console.log("Enviando datos a PocketBase...");
-        
-        // 5. Petición POST a la API de PocketBase
-        fetch('https://rack-edt-subscriptions-technology.trycloudflare.com/api/collections/libros/records', { 
-            method: 'POST', 
+        fetch(`${API_URL}/api/collections/libros/records`, {
+            method: 'POST',
             body: formData
         })
         .then(response => {
             if (!response.ok) {
-                throw new Error("Error al comunicarse con el servidor");
+                throw new Error('Error al comunicarse con el servidor');
             }
             return response.json();
         })
@@ -49,11 +44,15 @@ document.addEventListener('DOMContentLoaded', () => {
             formNuevoLibro.reset();
         })
         .catch(err => {
-            console.error("Hubo un error:", err);
-            alert("No se pudo guardar el libro. Revisa la consola.");
+            console.error('Hubo un error:', err);
+            alert('No se pudo guardar el libro. Revisa la consola.');
+        })
+        .finally(() => {
+            if (btnSubmit) {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Guardar Libro';
+            }
         });
-
-        alert("¡Formulario procesado correctamente en el Frontend!");
-        formNuevoLibro.reset();
     });
+});
 });
